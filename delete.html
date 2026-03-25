@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supprimer mon compte – Daily 21</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --text: #1c1c1c;
+      --muted: #6b6b6b;
+      --accent: #2a52be;
+      --border: #e4e0d8;
+      --danger: #c0392b;
+      --danger-bg: #fdf3f2;
+      --danger-border: #f5c6c2;
+      --success-bg: #f0faf4;
+      --success-border: #a8dbb8;
+      --success-text: #1e6e3e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 1.25rem;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    .app-tag {
+      display: inline-block;
+      background: #fdecea;
+      color: var(--danger);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.9rem;
+      color: #444;
+      margin-bottom: 0.4rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card li::marker { color: var(--danger); }
+
+    .warning-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      color: #7b1d1d;
+    }
+
+    .warning-box strong { display: block; margin-bottom: 0.25rem; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="email"], textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1.25rem;
+    }
+
+    input[type="email"]:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--danger);
+      cursor: pointer;
+    }
+
+    .checkbox-row span {
+      font-size: 0.88rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .btn-danger {
+      width: 100%;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .btn-danger:hover { background: #a93226; }
+    .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .success-box {
+      display: none;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .success-box .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+    .success-box h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--success-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .success-box p { font-size: 0.9rem; color: #2d6a4a; }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <a class="back-link" href="index.html">← Politique de confidentialité</a>
+    <div class="app-tag">Daily 21 · Suppression de compte</div>
+    <h1>Supprimer mon compte</h1>
+    <p class="subtitle">Cette action est irréversible. Lisez attentivement avant de continuer.</p>
+  </header>
+
+  <div id="form-section">
+
+    <div class="card">
+      <h2>Ce qui sera supprimé</h2>
+      <ul>
+        <li>Votre adresse e-mail et vos identifiants de connexion</li>
+        <li>Toutes vos données personnelles associées au compte</li>
+        <li>Votre historique et progression dans l'application</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Ce qui sera conservé</h2>
+      <p>Aucune donnée personnelle n'est conservée après la suppression. La suppression est effective sous <strong>30 jours</strong>.</p>
+    </div>
+
+    <div class="card">
+      <div class="warning-box">
+        <strong>⚠️ Action irréversible</strong>
+        Une fois votre demande traitée, votre compte et toutes vos données seront définitivement supprimés. Cette action ne peut pas être annulée.
+      </div>
+
+      <label for="email">Votre adresse e-mail</label>
+      <input type="email" id="email" placeholder="vous@exemple.com" />
+
+      <label for="reason">Raison de la suppression (optionnel)</label>
+      <textarea id="reason" placeholder="Dites-nous pourquoi vous souhaitez supprimer votre compte…"></textarea>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="confirm" />
+        <span>Je comprends que la suppression de mon compte est <strong>définitive et irréversible</strong>, et que toutes mes données seront effacées.</span>
+      </div>
+
+      <button class="btn-danger" id="submit-btn" disabled onclick="handleSubmit()">
+        Demander la suppression de mon compte
+      </button>
+    </div>
+
+  </div>
+
+  <div class="success-box" id="success-box">
+    <div class="icon">✅</div>
+    <h2>Demande envoyée</h2>
+    <p>Nous avons bien reçu votre demande de suppression pour <strong id="confirmed-email"></strong>.<br>
+    Votre compte sera supprimé dans un délai de <strong>30 jours</strong>.<br>
+    Vous recevrez une confirmation par e-mail.</p>
+  </div>
+
+  <footer>
+    <p>Pour toute question : <a href="mailto:tristan.bart.pro@gmail.com">tristan.bart.pro@gmail.com</a></p>
+    <p style="margin-top:0.4rem">© 2026 Tristan Bart – Daily 21</p>
+  </footer>
+
+</div>
+
+<script>
+  const emailInput = document.getElementById('email');
+  const confirmBox = document.getElementById('confirm');
+  const submitBtn = document.getElementById('submit-btn');
+
+  function validate() {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+    submitBtn.disabled = !(emailOk && confirmBox.checked);
+  }
+
+  emailInput.addEventListener('input', validate);
+  confirmBox.addEventListener('change', validate);
+
+  function handleSubmit() {
+    const email = emailInput.value.trim();
+    const reason = document.getElementById('reason').value.trim();
+
+    // Opens a pre-filled email to the developer
+    const subject = encodeURIComponent('Demande de suppression de compte – Daily 21');
+    const body = encodeURIComponent(
+      `Bonjour,\n\nJe souhaite supprimer mon compte Daily 21.\n\nAdresse e-mail associée : ${email}\n` +
+      (reason ? `\nRaison : ${reason}\n` : '') +
+      `\nMerci de traiter cette demande dans les 30 jours.\n\nCordialement.`
+    );
+
+    window.location.href = `mailto:tristan.bart.pro@gmail.com?subject=${subject}&body=${body}`;
+
+    // Show success message
+    document.getElementById('form-section').style.display = 'none';
+    const successBox = document.getElementById('success-box');
+    successBox.style.display = 'block';
+    document.getElementById('confirmed-email').textContent = email;
+  }
+</script>
+</body>
+</html>
